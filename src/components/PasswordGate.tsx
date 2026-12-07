@@ -51,10 +51,6 @@ export default function PasswordGate({ onSuccess }: Props) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.2 }}
     >
-      <label className="block text-xs sm:text-sm text-[var(--mist)]/70 mb-3 text-center">
-        Nhập mật khẩu để mở lời chúc sớm
-      </label>
-
       <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
         <Input.Password
           ref={inputRef}
@@ -64,7 +60,7 @@ export default function PasswordGate({ onSuccess }: Props) {
             if (error) setError(null);
           }}
           onPressEnter={handleSubmit}
-          placeholder="Mật khẩu của em..."
+          placeholder="Đừng có mà mở trước nha"
           prefix={
             <svg
               viewBox="0 0 24 24"
@@ -96,7 +92,7 @@ export default function PasswordGate({ onSuccess }: Props) {
             color: "#2b1a05",
           }}
         >
-          Mở lời chúc sớm
+          Không đoán nổi đâu
         </Button>
       </div>
 
