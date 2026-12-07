@@ -1,26 +1,184 @@
 @import "tailwindcss";
 
+/* ================= BẢNG MÀU ================= */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --night: #0b1026;
+  --night-deep: #05070f;
+  --pine: #1f5c45;
+  --pine-dark: #123a2c;
+  --wine: #7b1e2b;
+  --gold: #f5c451;
+  --gold-soft: #ffe6a3;
+  --snow: #f4f7ff;
+  --mist: rgba(244, 247, 255, 0.72);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--night);
+  --color-foreground: var(--snow);
+  --font-sans: var(--font-body);
+  --font-script: var(--font-hand);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  background: var(--night);
+  color: var(--snow);
+  font-family:
+    var(--font-body),
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  /* Mobile-first: chặn tràn ngang */
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overscroll-behavior-y: none;
+}
+
+/* ================= NỀN ĐÊM + AURA ================= */
+.night-sky {
+  background:
+    radial-gradient(
+      120% 80% at 50% 110%,
+      rgba(31, 92, 69, 0.55) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      90% 60% at 50% -10%,
+      rgba(123, 30, 43, 0.35) 0%,
+      transparent 55%
+    ),
+    linear-gradient(
+      180deg,
+      var(--night-deep) 0%,
+      var(--night) 55%,
+      #0d1a33 100%
+    );
+}
+
+/* ================= GLASSMORPHISM ================= */
+.glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  border: 1px solid rgba(245, 196, 81, 0.22);
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* ================= CHỮ ================= */
+.font-hand {
+  font-family: var(--font-hand), "Segoe Script", cursive;
+}
+
+.gold-text {
+  background: linear-gradient(
+    100deg,
+    #fff3cf 0%,
+    var(--gold) 45%,
+    #e5a53a 70%,
+    #fff3cf 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 28px rgba(245, 196, 81, 0.25);
+}
+
+/* ================= TUYẾT RƠI (fallback CSS) ================= */
+.css-snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.css-snow span {
+  position: absolute;
+  top: -10vh;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  filter: blur(0.4px);
+  animation: css-fall linear infinite;
+}
+
+@keyframes css-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+  100% {
+    transform: translate3d(40px, 110vh, 0);
+  }
+}
+
+/* ================= RUNG NHẸ (sai mật khẩu) ================= */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-7px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+.shake {
+  animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+/* ================= NHÁNH / CÂY SVG FALLBACK ================= */
+.tree-fallback-glow {
+  filter: drop-shadow(0 0 28px rgba(245, 196, 81, 0.35));
+}
+
+/* ================= SCROLLBAR ================= */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 196, 81, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ================= TÔN TRỌNG reduced-motion ================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
