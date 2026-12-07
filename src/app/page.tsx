@@ -105,21 +105,28 @@ export default function Home() {
             transition={{ duration: 0.9 }}
             className="relative z-10"
           >
-            {/* Cây thông 3D ở giữa */}
-            <div className="pointer-events-none absolute inset-x-0 top-6 z-0 flex justify-center sm:top-10">
+            {/* Cây thông 3D ở giữa.
+                z-0 đặt cây DƯỚI lớp nội dung, nhưng vùng bấm của cây vẫn
+                phải hoạt động -> lớp nội dung bên dưới dùng pointer-events-none
+                và chỉ các phần tử tương tác mới bật lại pointer-events. */}
+            <div className="absolute inset-x-0 top-6 z-0 flex justify-center sm:top-10">
               <ChristmasTree3DWrapper className="h-[52vh] w-full max-w-[520px] sm:h-[60vh]" />
             </div>
 
-            {/* Nội dung chính */}
-            <div className="relative z-10 flex min-h-[100dvh] flex-col items-center justify-end px-4 pb-14 sm:pb-18">
+            {/* Nội dung chính.
+                pointer-events-none: để click xuyên xuống cây 3D ở vùng trống.
+                Các phần tử bên trong tự bật lại pointer-events-auto. */}
+            <div className="pointer-events-none relative z-10 flex min-h-[100dvh] flex-col items-center justify-end px-4 pb-14 sm:pb-18">
               <div className="mt-[48vh] sm:mt-[54vh] w-full max-w-xl flex flex-col items-center gap-6">
-                <Countdown
-                  days={days}
-                  hours={hours}
-                  minutes={minutes}
-                  seconds={seconds}
-                  mounted={mounted}
-                />
+                <div className="pointer-events-auto">
+                  <Countdown
+                    days={days}
+                    hours={hours}
+                    minutes={minutes}
+                    seconds={seconds}
+                    mounted={mounted}
+                  />
+                </div>
 
                 <AnimatePresence>
                   {!greetingOpen && (
@@ -128,7 +135,7 @@ export default function Home() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -8 }}
                       transition={{ duration: 0.5 }}
-                      className="w-full"
+                      className="pointer-events-auto w-full"
                     >
                       <PasswordGate onSuccess={openGreeting} />
                     </motion.div>
