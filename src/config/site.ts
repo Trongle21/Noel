@@ -29,7 +29,7 @@ export const passwordHash =
   "84de110fabe1638e3227794ece1e8ffdc8a46e2cebe607a8084444dbd6657262";
 
 /** Lời chúc — bạn có thể tự sửa thoải mái, hỗ trợ xuống dòng bằng \n */
-export const greetingMessage = `Gửi ${partnerName},
+export const greetingMessage = `Gửi em iu,
 
 Có những mùa Noel trôi qua lặng lẽ, và có những mùa Noel chỉ cần một người để thành đêm kỳ diệu. Em là người đó của mùa Noel năm nay.
 
