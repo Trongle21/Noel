@@ -4,10 +4,10 @@
  */
 
 /** Tên người yêu — hiển thị trên màn hình chào & lời chúc */
-export const partnerName = "TÊN NGƯỜI YÊU";
+export const partnerName = "Mơ Nhím của anh";
 
 /** Tên của bạn — người gửi món quà */
-export const senderName = "TÊN CỦA TÔI";
+export const senderName = "Là anh, anh đây";
 
 /**
  * Thời điểm đích (ISO 8601, múi giờ +07:00 Việt Nam).

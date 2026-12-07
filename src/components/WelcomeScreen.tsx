@@ -60,7 +60,7 @@ export default function WelcomeScreen({ onOpen }: Props) {
           transition={{ delay: 0.75, duration: 1 }}
           className="mt-4 text-xs sm:text-sm text-[var(--mist)]/60 tracking-wide"
         >
-          Có một món quà nhỏ dành cho em, đợi ngày lễ hội rồi mở nhé.
+          Chỉ muốn nói là anh yêu em nhiều lắm
         </motion.p>
 
         <motion.div
